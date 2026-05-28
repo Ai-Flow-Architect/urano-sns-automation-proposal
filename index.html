@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SNS投稿自動化システム ご提案 | 浦野航平様 | TikTok/YouTube/Instagram 1動画3面展開</title>
+<meta name="description" content="1動画を3面（TikTok縦/YouTubeショート/Instagram Reels）に自動展開＋ハッシュタグ自動生成＋1コメ目自動投稿。Claude Code × Python × ffmpeg × 各SNS公式API。フルセット¥79,000・着手金50%・全額返金保証。">
+<style>
+  :root{
+    --primary:#0a4d8c;
+    --accent:#ff6b35;
+    --text:#222;
+    --muted:#666;
+    --bg:#f7f9fc;
+    --card-bg:#fff;
+    --border:#e1e7ee;
+    --success:#26a269;
+    --warning:#e0a800;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;color:var(--text);background:var(--bg);line-height:1.7;font-size:16px}
+  .container{max-width:980px;margin:0 auto;padding:24px}
+  .hero{background:linear-gradient(135deg,var(--primary) 0%,#1a6cab 100%);color:#fff;padding:64px 32px;border-radius:12px;text-align:center;margin-bottom:32px}
+  .hero h1{font-size:32px;font-weight:700;margin-bottom:16px;line-height:1.4}
+  .hero .lead{font-size:18px;opacity:.95;margin-bottom:24px}
+  .hero .meta{font-size:14px;opacity:.85;padding-top:16px;border-top:1px solid rgba(255,255,255,.3)}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;margin:4px;font-size:13px}
+  section{background:var(--card-bg);border-radius:12px;padding:32px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  h2{font-size:24px;color:var(--primary);border-left:5px solid var(--accent);padding-left:14px;margin-bottom:20px;font-weight:700}
+  h3{font-size:18px;color:var(--primary);margin:20px 0 12px;font-weight:700}
+  p{margin-bottom:12px}
+  .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  @media(max-width:720px){.tech-grid{grid-template-columns:repeat(2,1fr)}}
+  .tech-card{border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;background:#fafbfd;transition:transform .15s}
+  .tech-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .tech-card img{width:48px;height:48px;border-radius:8px;margin-bottom:8px;object-fit:contain}
+  .tech-card .badge-text{width:48px;height:48px;border-radius:8px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;margin-bottom:8px}
+  .tech-card .name{font-weight:700;font-size:14px;margin-bottom:4px}
+  .tech-card .desc{font-size:12px;color:var(--muted);line-height:1.4}
+  .arch{background:#f1f5fa;border-left:4px solid var(--primary);padding:20px;border-radius:6px;font-family:"SF Mono","Monaco","Consolas",monospace;font-size:13px;white-space:pre-wrap;line-height:1.6;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th{background:var(--primary);color:#fff;padding:10px;text-align:left;font-weight:700}
+  td{padding:10px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:#fafbfd}
+  .dod{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+  @media(max-width:720px){.dod{grid-template-columns:1fr}}
+  .dod-card{padding:16px;border-radius:8px}
+  .dod-floor{background:#e8f5e9;border-left:4px solid var(--success)}
+  .dod-ceiling{background:#fff3cd;border-left:4px solid var(--warning)}
+  .check-mark{color:var(--success);font-weight:700;margin-right:4px}
+  .phase-list{list-style:none;counter-reset:phase}
+  .phase-list li{counter-increment:phase;padding:14px 14px 14px 56px;position:relative;background:#fafbfd;border-radius:8px;margin-bottom:8px;border-left:3px solid var(--accent)}
+  .phase-list li::before{content:"Phase " counter(phase);position:absolute;left:14px;top:14px;background:var(--accent);color:#fff;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:700}
+  .phase-list li .body{margin-top:24px}
+  .bug-item{padding:12px;background:#fafbfd;border-left:3px solid var(--warning);border-radius:4px;margin-bottom:10px;font-size:14px}
+  .diff-list{padding-left:20px}
+  .diff-list li{margin-bottom:8px}
+  .price-box{background:linear-gradient(135deg,#fff 0%,#f7f9fc 100%);border:2px solid var(--primary);border-radius:12px;padding:28px;text-align:center;margin-top:16px}
+  .price-box .price{font-size:48px;font-weight:700;color:var(--primary);margin-bottom:8px}
+  .price-box .unit{font-size:18px;color:var(--muted);margin-bottom:16px}
+  .price-box .terms{font-size:14px;color:var(--text);text-align:left;background:#fafbfd;padding:16px;border-radius:8px;margin-top:16px;line-height:1.8}
+  .next-step{background:var(--primary);color:#fff;padding:24px;border-radius:12px;text-align:center;margin-top:24px}
+  .next-step .cta{font-size:18px;font-weight:700;margin-bottom:8px}
+  .footer{text-align:center;color:var(--muted);font-size:12px;padding:24px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+  <h1>SNS投稿自動化システム ご提案<br><small style="font-size:18px;font-weight:400">浦野航平様</small></h1>
+  <p class="lead">1動画 → <strong>3面（TikTok縦 / YouTubeショート / Instagram Reels）</strong>に自動展開<br>＋ハッシュタグ自動生成＋1コメ目自動投稿</p>
+  <div class="meta">
+    <span class="badge">Claude Code</span>
+    <span class="badge">Python</span>
+    <span class="badge">ffmpeg</span>
+    <span class="badge">公式API完結</span>
+    <span class="badge">クラウド実行（PC OFF対応）</span>
+  </div>
+</div>
+
+<section>
+  <h2>1. 使用技術スタック</h2>
+  <p>すべて<strong>公式API＋OSS</strong>で構築。ベンダーロックインなし・運用後の保守継承も容易です。</p>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/76263028" alt="Anthropic" onerror="this.outerHTML='<div class=badge-text>Claude</div>'">
+      <div class="name">Claude Code</div>
+      <div class="desc">設計・実装・テスト自動化</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/1525981" alt="Python" onerror="this.outerHTML='<div class=badge-text>Python</div>'">
+      <div class="name">Python 3.11</div>
+      <div class="desc">投稿スクリプト本体</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/14036965" alt="FFmpeg" onerror="this.outerHTML='<div class=badge-text>ffmpeg</div>'">
+      <div class="name">ffmpeg</div>
+      <div class="desc">1動画→3面サイズ変換</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/8225392" alt="TikTok" onerror="this.outerHTML='<div class=badge-text>TikTok API</div>'">
+      <div class="name">TikTok Content Posting API</div>
+      <div class="desc">Direct Post v2</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/1342004" alt="Google" onerror="this.outerHTML='<div class=badge-text>YouTube</div>'">
+      <div class="name">YouTube Data API v3</div>
+      <div class="desc">ショート投稿＋コメント</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/69631" alt="Meta" onerror="this.outerHTML='<div class=badge-text>Instagram</div>'">
+      <div class="name">Instagram Graph API</div>
+      <div class="desc">Reels自動投稿</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/45487711" alt="n8n" onerror="this.outerHTML='<div class=badge-text>n8n</div>'">
+      <div class="name">n8n</div>
+      <div class="desc">スケジュール実行基盤</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/9919" alt="GitHub" onerror="this.outerHTML='<div class=badge-text>GitHub</div>'">
+      <div class="name">GitHub Actions</div>
+      <div class="desc">バックアップ実行・通知</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. システム構成図</h2>
+  <div class="arch">[1動画ファイル投入]   （Googleドライブ / ローカル監視フォルダ）
+        │
+        ▼
+[ffmpeg 3面変換]      縦9:16(TikTok/Shorts) / 縦9:16(Reels) / 横16:9(YouTube通常)
+        │
+        ▼
+[Claude API ハッシュタグ生成]   動画タイトル/説明 → 適切なタグ5〜10個
+        │
+        ├──► [TikTok Direct Post API]   ──► 投稿
+        ├──► [YouTube Data API]         ──► 投稿 + 1コメ目 commentThreads.insert
+        └──► [Instagram Graph API]      ──► Reels投稿
+                │
+                ▼
+[投稿ログ → スプレッドシート/通知]   成功/失敗・URL記録</div>
+</section>
+
+<section>
+  <h2>3. Phase 構成（TikTok最優先・段階完納）</h2>
+  <ul class="phase-list">
+    <li><div class="body"><strong>TikTok 自動投稿</strong>（最優先）<br>動画ファイル→縦9:16自動変換→TikTok Direct Post API でアップロード→ハッシュタグ付与。<br><small style="color:var(--muted)">床ライン: Phase1単独でも投稿が回れば、返金免除条件達成</small></div></li>
+    <li><div class="body"><strong>YouTube ショート 自動投稿</strong><br>同一素材を縦9:16のままYouTube Data API v3 で投稿。タイトル・説明・タグ自動生成。</div></li>
+    <li><div class="body"><strong>Instagram Reels 自動投稿</strong><br>Instagram Graph API（要ビジネスアカウント）で Reels 投稿。キャプション・ハッシュタグ自動付与。</div></li>
+    <li><div class="body"><strong>ハッシュタグ自動生成 ＋ 1コメ目自動投稿</strong><br>Claude API で動画内容に応じたハッシュタグ生成。1コメ目は YouTube=公式API / TikTok=投稿後コメント機能で自動投下。</div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. 完成定義（DoD）</h2>
+  <div class="dod">
+    <div class="dod-card dod-floor">
+      <h3 style="color:var(--success);margin:0 0 8px">床ライン（=返金免除条件）</h3>
+      <p style="font-size:14px;margin:0">Phase 1（TikTok自動投稿）が <strong>1動画投入→TikTokに自動アップロード→ハッシュタグ付与</strong> まで稼働すること</p>
+    </div>
+    <div class="dod-card dod-ceiling">
+      <h3 style="color:var(--warning);margin:0 0 8px">天井ライン（=フルセット完納）</h3>
+      <p style="font-size:14px;margin:0">Phase 1〜4 全稼働＋<strong>毎日1動画を投入すると3面（TikTok/YouTubeショート/Instagram Reels）に自動投稿＋1コメ目まで完了</strong></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. 工数内訳</h2>
+  <table>
+    <tr><th>Phase</th><th>内容</th><th>工数<br>(AI支援開発)</th><th>人間ベース換算</th></tr>
+    <tr><td>Phase 1</td><td>TikTok自動投稿</td><td>約2h</td><td>約12h</td></tr>
+    <tr><td>Phase 2</td><td>YouTubeショート自動投稿</td><td>約1h</td><td>約6h</td></tr>
+    <tr><td>Phase 3</td><td>Instagram Reels自動投稿</td><td>約1.5h</td><td>約9h</td></tr>
+    <tr><td>Phase 4</td><td>ハッシュタグ＋1コメ目自動</td><td>約1h</td><td>約6h</td></tr>
+    <tr><td><strong>合計</strong></td><td><strong>フルセット</strong></td><td><strong>約5.5h</strong></td><td><strong>約33h</strong></td></tr>
+  </table>
+  <p style="margin-top:12px;font-size:13px;color:var(--muted)">※ Claude Code活用により開発速度2〜3倍。納期は仮払い後 <strong>1〜2週間（Phase 1 は仮払い後5営業日以内）</strong>を予定。</p>
+</section>
+
+<section>
+  <h2>6. 既知の論点・撤退ライン</h2>
+  <div class="bug-item"><strong>TikTok Direct Post API：</strong>Unaudited（未審査）状態では「下書き保存」までしかできません。公開投稿には Audited App 申請（クライアント側で事業者情報・プライバシーポリシー必要・1〜4週間）が必要です。<br><strong>対応：</strong>申請手順の補佐ドキュメント納品。申請待ち期間中は Selenium fallback（Chrome自動操作）で対応も可能。</div>
+  <div class="bug-item"><strong>Instagram Graph API：</strong>個人アカウントでは利用不可。<strong>ビジネスアカウントへの切替＋Facebookページ連携</strong>が前提です。当日確認のうえ、未対応であれば切替手順をご案内します。</div>
+  <div class="bug-item"><strong>1コメ目（TikTok）：</strong>公式APIでの即時コメント投稿は非推奨。Selenium fallback で対応（投稿後1分以内に自動コメント）。動作不安定時は Phase 4 から TikTok 1コメ目を除外可能。</div>
+  <div class="bug-item"><strong>撤退ライン：</strong>Phase 1 が稼働しない場合は <strong>全額返金</strong>（着手金含む）。</div>
+</section>
+
+<section>
+  <h2>7. セキュリティ・運用</h2>
+  <ul class="diff-list">
+    <li><strong>APIキー管理：</strong>クライアントPCには鍵を置きません。<strong>n8n Credentials / GitHub Secrets</strong> で暗号化保管。</li>
+    <li><strong>クラウド実行：</strong>クライアントPC OFF でも自動投稿が回るよう、n8n Cloud または GitHub Actions（cron）で実行。</li>
+    <li><strong>投稿ログ：</strong>成功/失敗・投稿URL・タイムスタンプを Google Sheets / Slack 通知に記録（運用見える化）。</li>
+    <li><strong>保守：</strong>納品後30日間は不具合対応無償。以降は別途スポット対応（応相談）。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. 差別化ポイント</h2>
+  <ul class="diff-list">
+    <li><span class="check-mark">✓</span><strong>Claude Code × ffmpeg の実装ノウハウ：</strong>同型構成のX自動投稿システム等、SNS自動化案件で実証済。</li>
+    <li><span class="check-mark">✓</span><strong>公式API完結：</strong>Selenium 等のブラウザ自動化に依存しないため、長期安定運用が可能（fallbackとしてのみ使用）。</li>
+    <li><span class="check-mark">✓</span><strong>段階分割納品：</strong>Phase 1 単独でも投稿が回るため、後続Phaseで仕様変更が入っても運用は止まらない。</li>
+    <li><span class="check-mark">✓</span><strong>全額返金保証：</strong>Phase 1 床ラインDoD未達なら全額返金。</li>
+    <li><span class="check-mark">✓</span><strong>クラウド完結：</strong>クライアントPC依存ゼロ（n8n Cloud / GitHub Actions）。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>9. 価格・条件</h2>
+  <div class="price-box">
+    <div class="price">¥79,000</div>
+    <div class="unit">フルセット（Phase 1〜4・税込）</div>
+    <div class="terms">
+      <div>・<strong>着手金 50%＝¥39,500</strong>（CW仮払い時）</div>
+      <div>・<strong>残金 50%＝¥39,500</strong>（Phase 4納品検収時 / 床ラインDoD達成時）</div>
+      <div>・<strong>全額返金保証</strong>（Phase 1床ラインDoD未達の場合）</div>
+      <div>・<strong>納品後30日間：</strong>不具合対応無償</div>
+      <div>・<strong>納期：</strong>仮払い後1〜2週間（Phase 1=5営業日以内）</div>
+    </div>
+  </div>
+</section>
+
+<div class="next-step">
+  <div class="cta">▼ 次のステップ</div>
+  <p>本日5/28(木) 17:15〜17:45 のMTGで認識合わせのうえ、<br>仮払い完了後、最短5/30(土)〜6/2(月)に着手いたします。</p>
+  <p style="font-size:13px;opacity:.85;margin-top:8px">ご質問があればお気軽にお申し付けください。</p>
+</div>
+
+<div class="footer">
+  AIフローアーキテクト ／ 浦野航平様向け 個別提案資料 ／ 2026-05-28
+</div>
+
+</div>
+</body>
+</html>
