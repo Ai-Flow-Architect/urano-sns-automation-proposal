@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SNS投稿自動化システム ご提案 | 浦野航平様 | TikTok/YouTube/Instagram 1動画3面展開</title>
-<meta name="description" content="1動画を3面（TikTok縦/YouTubeショート/Instagram Reels）に自動展開＋ハッシュタグ自動生成＋1コメ目自動投稿。Claude Code × Python × ffmpeg × 各SNS公式API。フルセット¥79,000・着手金50%・全額返金保証。">
+<title>SNS投稿自動化システム ご提案 | 浦野航平様 | TikTok/YouTube/Instagram/Threads 自動投稿</title>
+<meta name="description" content="1動画を4SNS（TikTok/YouTubeショート/Instagram Reels/Threads）に自動投稿＋ハッシュタグ自動生成＋1コメ目自動投稿。Python × ffmpeg × 各SNS公式API。コア¥79,000・着手金50%・全額返金保証。切り抜き配信・Xオプション対応可。">
 <style>
   :root{
     --primary:#0a4d8c;
@@ -69,7 +69,7 @@
 
 <div class="hero">
   <h1>SNS投稿自動化システム ご提案<br><small style="font-size:18px;font-weight:400">浦野航平様</small></h1>
-  <p class="lead">1動画 → <strong>3面（TikTok縦 / YouTubeショート / Instagram Reels）</strong>に自動展開<br>＋ハッシュタグ自動生成＋1コメ目自動投稿</p>
+  <p class="lead">1動画 → <strong>4SNS（TikTok / YouTubeショート / Instagram Reels / Threads）</strong>に自動展開<br>＋ハッシュタグ自動生成＋1コメ目自動投稿</p>
   <div class="meta">
     <span class="badge">Claude Code</span>
     <span class="badge">Python</span>
@@ -96,7 +96,7 @@
     <div class="tech-card">
       <img src="https://avatars.githubusercontent.com/u/14036965" alt="FFmpeg" onerror="this.outerHTML='<div class=badge-text>ffmpeg</div>'">
       <div class="name">ffmpeg</div>
-      <div class="desc">1動画→3面サイズ変換</div>
+      <div class="desc">縦型/横型サイズ自動変換</div>
     </div>
     <div class="tech-card">
       <img src="https://avatars.githubusercontent.com/u/8225392" alt="TikTok" onerror="this.outerHTML='<div class=badge-text>TikTok API</div>'">
@@ -112,6 +112,11 @@
       <img src="https://avatars.githubusercontent.com/u/69631" alt="Meta" onerror="this.outerHTML='<div class=badge-text>Instagram</div>'">
       <div class="name">Instagram Graph API</div>
       <div class="desc">Reels自動投稿</div>
+    </div>
+    <div class="tech-card">
+      <img src="https://avatars.githubusercontent.com/u/162292220" alt="Threads" onerror="this.outerHTML='<div class=badge-text>Threads</div>'">
+      <div class="name">Threads API</div>
+      <div class="desc">公式API・利用料無料</div>
     </div>
     <div class="tech-card">
       <img src="https://avatars.githubusercontent.com/u/45487711" alt="n8n" onerror="this.outerHTML='<div class=badge-text>n8n</div>'">
@@ -131,14 +136,15 @@
   <div class="arch">[1動画ファイル投入]   （Googleドライブ / ローカル監視フォルダ）
         │
         ▼
-[ffmpeg 3面変換]      縦9:16(TikTok/Shorts) / 縦9:16(Reels) / 横16:9(YouTube通常)
+[ffmpeg サイズ変換]    縦9:16(TikTok/Shorts/Reels/Threads) / 横16:9(YouTube通常)
         │
         ▼
 [Claude API ハッシュタグ生成]   動画タイトル/説明 → 適切なタグ5〜10個
         │
         ├──► [TikTok Direct Post API]   ──► 投稿
         ├──► [YouTube Data API]         ──► 投稿 + 1コメ目 commentThreads.insert
-        └──► [Instagram Graph API]      ──► Reels投稿
+        ├──► [Instagram Graph API]      ──► Reels投稿
+        └──► [Threads API]              ──► 投稿（利用料無料）
                 │
                 ▼
 [投稿ログ → スプレッドシート/通知]   成功/失敗・URL記録</div>
@@ -150,7 +156,8 @@
     <li><div class="body"><strong>TikTok 自動投稿</strong>（最優先）<br>動画ファイル→縦9:16自動変換→TikTok Direct Post API でアップロード→ハッシュタグ付与。<br><small style="color:var(--muted)">床ライン: Phase1単独でも投稿が回れば、返金免除条件達成</small></div></li>
     <li><div class="body"><strong>YouTube ショート 自動投稿</strong><br>同一素材を縦9:16のままYouTube Data API v3 で投稿。タイトル・説明・タグ自動生成。</div></li>
     <li><div class="body"><strong>Instagram Reels 自動投稿</strong><br>Instagram Graph API（要ビジネスアカウント）で Reels 投稿。キャプション・ハッシュタグ自動付与。</div></li>
-    <li><div class="body"><strong>ハッシュタグ自動生成 ＋ 1コメ目自動投稿</strong><br>Claude API で動画内容に応じたハッシュタグ生成。1コメ目は YouTube=公式API / TikTok=投稿後コメント機能で自動投下。</div></li>
+    <li><div class="body"><strong>Threads 自動投稿</strong><br>公式 Threads API で自動投稿。Instagram連携済みの環境で対応可・API利用料は無料。</div></li>
+    <li><div class="body"><strong>ハッシュタグ自動生成 ＋ 1コメ目自動投稿</strong><br>Claude API で動画内容に応じたハッシュタグ生成。1コメ目は YouTube 公式API（commentThreads.insert）で自動投下。</div></li>
   </ul>
 </section>
 
@@ -163,34 +170,21 @@
     </div>
     <div class="dod-card dod-ceiling">
       <h3 style="color:var(--warning);margin:0 0 8px">天井ライン（=フルセット完納）</h3>
-      <p style="font-size:14px;margin:0">Phase 1〜4 全稼働＋<strong>毎日1動画を投入すると3面（TikTok/YouTubeショート/Instagram Reels）に自動投稿＋1コメ目まで完了</strong></p>
+      <p style="font-size:14px;margin:0">全Phase稼働＋<strong>毎日1動画を投入すると4SNS（TikTok/YouTubeショート/Instagram Reels/Threads）に自動投稿＋1コメ目まで完了</strong></p>
     </div>
   </div>
 </section>
 
 <section>
-  <h2>5. 工数内訳</h2>
-  <table>
-    <tr><th>Phase</th><th>内容</th><th>工数<br>(AI支援開発)</th><th>人間ベース換算</th></tr>
-    <tr><td>Phase 1</td><td>TikTok自動投稿</td><td>約2h</td><td>約12h</td></tr>
-    <tr><td>Phase 2</td><td>YouTubeショート自動投稿</td><td>約1h</td><td>約6h</td></tr>
-    <tr><td>Phase 3</td><td>Instagram Reels自動投稿</td><td>約1.5h</td><td>約9h</td></tr>
-    <tr><td>Phase 4</td><td>ハッシュタグ＋1コメ目自動</td><td>約1h</td><td>約6h</td></tr>
-    <tr><td><strong>合計</strong></td><td><strong>フルセット</strong></td><td><strong>約5.5h</strong></td><td><strong>約33h</strong></td></tr>
-  </table>
-  <p style="margin-top:12px;font-size:13px;color:var(--muted)">※ Claude Code活用により開発速度2〜3倍。納期は仮払い後 <strong>1〜2週間（Phase 1 は仮払い後5営業日以内）</strong>を予定。</p>
-</section>
-
-<section>
-  <h2>6. 既知の論点・撤退ライン</h2>
-  <div class="bug-item"><strong>TikTok Direct Post API：</strong>Unaudited（未審査）状態では「下書き保存」までしかできません。公開投稿には Audited App 申請（クライアント側で事業者情報・プライバシーポリシー必要・1〜4週間）が必要です。<br><strong>対応：</strong>申請手順の補佐ドキュメント納品。申請待ち期間中は Selenium fallback（Chrome自動操作）で対応も可能。</div>
+  <h2>5. 既知の論点・撤退ライン</h2>
+  <div class="bug-item"><strong>TikTok Direct Post API：</strong>Unaudited（未審査）状態では「下書き保存」までしかできません。公開投稿には Audited App 申請（クライアント側で事業者情報・プライバシーポリシー必要・1〜4週間）が必要です。<br><strong>対応：</strong>申請手順の補佐ドキュメントを納品。審査通過までの期間は <strong>Draft Mode（公式API・下書きまで自動生成／公開ボタンのみ手動）</strong>で運用します。ブラウザ自動操作（Selenium等）は各社規約違反・凍結リスクのため一切使用しません。</div>
   <div class="bug-item"><strong>Instagram Graph API：</strong>個人アカウントでは利用不可。<strong>ビジネスアカウントへの切替＋Facebookページ連携</strong>が前提です。当日確認のうえ、未対応であれば切替手順をご案内します。</div>
-  <div class="bug-item"><strong>1コメ目（TikTok）：</strong>公式APIでの即時コメント投稿は非推奨。Selenium fallback で対応（投稿後1分以内に自動コメント）。動作不安定時は Phase 4 から TikTok 1コメ目を除外可能。</div>
+  <div class="bug-item"><strong>1コメ目（TikTok）：</strong>TikTokは公式APIでの即時コメント投稿が非推奨・規約上のリスクがあるため、<strong>1コメ目は手動運用を推奨</strong>します（YouTubeは公式APIで自動投下）。自動化対象から TikTok 1コメ目を除外する形での納品も可能です。</div>
   <div class="bug-item"><strong>撤退ライン：</strong>Phase 1 が稼働しない場合は <strong>全額返金</strong>（着手金含む）。</div>
 </section>
 
 <section>
-  <h2>7. セキュリティ・運用</h2>
+  <h2>6. セキュリティ・運用</h2>
   <ul class="diff-list">
     <li><strong>APIキー管理：</strong>クライアントPCには鍵を置きません。<strong>n8n Credentials / GitHub Secrets</strong> で暗号化保管。</li>
     <li><strong>クラウド実行：</strong>クライアントPC OFF でも自動投稿が回るよう、n8n Cloud または GitHub Actions（cron）で実行。</li>
@@ -200,10 +194,10 @@
 </section>
 
 <section>
-  <h2>8. 差別化ポイント</h2>
+  <h2>7. 差別化ポイント</h2>
   <ul class="diff-list">
     <li><span class="check-mark">✓</span><strong>Claude Code × ffmpeg の実装ノウハウ：</strong>同型構成のX自動投稿システム等、SNS自動化案件で実証済。</li>
-    <li><span class="check-mark">✓</span><strong>公式API完結：</strong>Selenium 等のブラウザ自動化に依存しないため、長期安定運用が可能（fallbackとしてのみ使用）。</li>
+    <li><span class="check-mark">✓</span><strong>公式API完結：</strong>Selenium 等のブラウザ自動化を一切使わず各社公式APIのみで実装するため、規約違反・凍結リスクを抑えた長期安定運用が可能。</li>
     <li><span class="check-mark">✓</span><strong>段階分割納品：</strong>Phase 1 単独でも投稿が回るため、後続Phaseで仕様変更が入っても運用は止まらない。</li>
     <li><span class="check-mark">✓</span><strong>全額返金保証：</strong>Phase 1 床ラインDoD未達なら全額返金。</li>
     <li><span class="check-mark">✓</span><strong>クラウド完結：</strong>クライアントPC依存ゼロ（n8n Cloud / GitHub Actions）。</li>
@@ -211,28 +205,39 @@
 </section>
 
 <section>
-  <h2>9. 価格・条件</h2>
+  <h2>8. 価格・条件</h2>
   <div class="price-box">
     <div class="price">¥79,000</div>
-    <div class="unit">フルセット（Phase 1〜4・税込）</div>
+    <div class="unit">コア一式（自作動画 → 4SNS自動投稿・税込）</div>
     <div class="terms">
       <div>・<strong>着手金 50%＝¥39,500</strong>（CW仮払い時）</div>
-      <div>・<strong>残金 50%＝¥39,500</strong>（Phase 4納品検収時 / 床ラインDoD達成時）</div>
+      <div>・<strong>残金 50%＝¥39,500</strong>（納品検収時 / 床ラインDoD達成時）</div>
       <div>・<strong>全額返金保証</strong>（Phase 1床ラインDoD未達の場合）</div>
       <div>・<strong>納品後30日間：</strong>不具合対応無償</div>
       <div>・<strong>納期：</strong>仮払い後1〜2週間（Phase 1=5営業日以内）</div>
     </div>
   </div>
+
+  <p style="margin-top:18px"><strong>構成と合計（税込）</strong></p>
+  <table>
+    <tr><th>構成</th><th>合計</th><th>内容</th></tr>
+    <tr><td>コアのみ</td><td><strong>¥79,000</strong></td><td>自作動画 → YouTube／TikTok／Instagram／Threads 自動投稿</td></tr>
+    <tr><td>＋Xオプション</td><td><strong>¥98,800</strong></td><td>上記＋自作動画をXにも自動投稿（¥79,000＋¥19,800）</td></tr>
+    <tr><td>＋Phase2（切り抜き）</td><td><strong>¥128,800</strong></td><td>上記＋切り抜き自動生成 → X／Threads 配信（¥79,000＋¥49,800）</td></tr>
+  </table>
+
+  <div class="bug-item" style="margin-top:14px"><strong>X（旧Twitter）の従量課金：</strong>Xのみ投稿1件あたり約¥2〜3の公式API利用料がクライアントご負担で発生します（1日10本でも月¥1,000以内の見込み・Threadsは現時点で無料）。X・Threadsとも各社の料金改定により将来変動する可能性があります。</div>
+  <div class="bug-item"><strong>切り抜き（Phase2）の免責：</strong>他チャンネル動画の切り抜き・転載に伴う著作権、および各SNSのアカウント凍結等のリスク・対応はクライアントのご判断とご負担とさせていただきます。当方は仕組みの構築を担い、投稿コンテンツの選定・権利処理についての責任は負いません。<strong>全額返金保証はコア（Phase1の床ライン）に対するもので、Phase2（切り抜き）は免責対象のため返金保証の対象外です。</strong></div>
 </section>
 
 <div class="next-step">
   <div class="cta">▼ 次のステップ</div>
-  <p>本日5/28(木) 17:15〜17:45 のMTGで認識合わせのうえ、<br>仮払い完了後、最短5/30(土)〜6/2(月)に着手いたします。</p>
+  <p>納品範囲の確定後、CW仮払い完了をもって着手いたします。<br>Phase 1（TikTok自動投稿）は仮払い後5営業日以内の稼働を予定しています。</p>
   <p style="font-size:13px;opacity:.85;margin-top:8px">ご質問があればお気軽にお申し付けください。</p>
 </div>
 
 <div class="footer">
-  AIフローアーキテクト ／ 浦野航平様向け 個別提案資料 ／ 2026-05-28
+  AIフローアーキテクト ／ 浦野航平様向け 個別提案資料 ／ 2026-06-01 改訂
 </div>
 
 </div>
